@@ -10,8 +10,9 @@
 
 ## The image
 
-1024×1024 PNG, 116,434 bytes (limit: ≤1 MiB, ≤1024×1024). Six stories,
-verified against Dec 3, 2026 news coverage (see NEWS.md):
+1024×1024 PNG, 19,014 bytes (limit: ≤1 MiB, ≤1024×1024), sha256
+`b3bdf9af4a87550089d0078eee346ba22a8b9851c365a839dc3619a1168ce28b`.
+Six stories, verified against Dec 3, 2026 news coverage (see NEWS.md):
 
 1. Russian strikes kill at least 25 across Ukraine; German embassy damaged
 2. Warren Buffett dies at 96
@@ -22,17 +23,20 @@ verified against Dec 3, 2026 news coverage (see NEWS.md):
 
 ## How it works
 
-- `render_image.py` — build-time only. Renders `image.png` with Pillow
-  from the story list. It is NOT run by the grader.
-- `image_b64.txt` — the same 1024×1024 PNG, base64-encoded as plain
-  text (76 chars/line, 155,248 chars). The repo carries no binary file,
-  so the whole entry can be pushed as UTF-8 text.
-- `main.py` — the submitted program. Standard library only, no network,
-  no clock, no randomness. It base64-decodes `image_b64.txt` and writes
-  the PNG to the output directory as `entry.png` (the name the bounty
-  brief asks for) and `image.png`, mode 0644. Two runs produce
-  byte-identical files (sha256 `f7c2f54e…`, identical to the original
-  `image.png`). The image content and the six stories are unchanged.
+- `main.py` — the submitted program, and the only code that runs. It
+  draws the infographic itself at run time with the standard library
+  only: a hand-written 5x7 bitmap font (glyphs as 0/1 strings in the
+  source), a pixel canvas (rectangles, circles, scaled text), and a PNG
+  encoder built on `zlib` + `struct`. No Pillow, no network, no clock,
+  no randomness, no files read from disk. It writes the PNG to the
+  output directory as `entry.png` (the name the bounty brief asks for)
+  and `image.png`, mode 0644. Two runs produce byte-identical files.
+- `NEWS.md` — the six stories with their sources, checked against live
+  news coverage on 2026-12-03 (CST).
+- `makefun-entry.json` — local record of the competition, image hash
+  and payout wallet (public address only).
+- `.makefun/owner.json` — claim file naming the payout wallet, proving
+  this repository belongs to the make.fun account.
 
 ## Run it (local check)
 
@@ -40,28 +44,24 @@ verified against Dec 3, 2026 news coverage (see NEWS.md):
 MAKEFUN_OUTPUT_DIR=./output python3 main.py
 ```
 
-Verified: two runs produce identical sha256 for both output files.
+Verified: two runs produce identical sha256 for both output files, and
+the image was visually checked (clean, legible, all six stories
+readable, no overlapping or clipped text).
 
 ## What is still needed before submitting
 
-1. **GitHub repo**: create a public repo under the user's own GitHub
-   account (wodejbhen), push this folder as its root (main.py,
-   image_b64.txt, render_image.py, README.md, NEWS.md, LICENSE,
-   makefun-entry.json), note the commit SHA. Repo must be created after
-   the competition opened (2 Dec 2026). `image.png` itself is NOT pushed
-   (binary); its exact bytes are in `image_b64.txt`.
-2. **Wallet link**: connect the payout wallet to the make.fun account.
+1. **Wallet link**: connect the payout wallet to the make.fun account.
    The site only detects a wallet already in the browser (Phantom) — there
    is no in-site wallet creation. The local keypair file
    `~/.config/solana/id.json` (mode 600) must be imported into Phantom
    (or the account signed in via the make.fun CLI with this keypair) by
    the user/parent in a browser that can run Phantom. **Never paste the
    keypair file, seed or private key into any website, chat or document.**
-3. **Transcript bundle**: the submission needs the AI-agent session
+2. **Transcript bundle**: the submission needs the AI-agent session
    bundle (make.fun kit `bundle`) of the sessions that built this entry.
    This subagent session's log is held by the parent harness; the parent
    must produce the bundle (and redact personal details) before submitting.
-4. **Submit**: repo URL + commit SHA + bundle on the bounty page, signed
+3. **Submit**: repo URL + commit SHA + bundle on the bounty page, signed
    with the payout wallet, before 2026-12-05 00:00 UTC. Max 10 submissions
    a day, 20 total; the last one before the deadline is final.
 
@@ -71,3 +71,8 @@ Verified: two runs produce identical sha256 for both output files.
   `/output/entry.png`; the program runs with **no network**; limit is
   **10 submissions/day, 20 total** (not 5/day).
 - No personal data appears in the image or the code.
+- The first version of this entry shipped the finished PNG as a base64
+  text file and had `main.py` only decode it; that failed the kit's
+  authorship check (`thinking_reproduces`), so the entry was rewritten
+  so `main.py` renders the image itself at run time. The base64 file and
+  the Pillow build-time script were deleted in that rewrite.
