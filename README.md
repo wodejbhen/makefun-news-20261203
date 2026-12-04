@@ -1,12 +1,16 @@
 # Sum up 3 December's world news in one image — make.fun entry
 
+[![make.fun · news-image-20261203](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
+[![rank](https://make.fun/badge/news-image-20261203/wodejbhen/makefun-news-20261203/rank.svg)](https://make.fun/bounty/news-image-20261203/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
+[![reward](https://make.fun/badge/news-image-20261203/wodejbhen/makefun-news-20261203/reward.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
+
 - Competition: https://make.fun/bounty/news-image-20261203
 - Prize: $100 USDC shared by the 50 best-ranked entries (1st $20, 2nd $12,
   3rd $6, 4th–10th $2, 11th–50th $1.20). Escrow funded 2026-12-02.
 - Deadline: 2026-12-05 00:00 UTC (Sat Dec 5, 08:00 CST).
 - Account: @wodejbhen1 (https://make.fun/u/wodejbhen1)
 - Payout wallet (public address only): `7wtaQen7T9q3WVJD3DQgfEm3NF7WAowhHd1pnwT1Q8uP`
-- Status: **built, NOT submitted, wallet NOT yet linked to the site.**
+- Status: **built, wallet linked to @wodejbhen1, submitting.**
 
 ## The image
 
@@ -50,13 +54,8 @@ readable, no overlapping or clipped text).
 
 ## What is still needed before submitting
 
-1. **Wallet link**: connect the payout wallet to the make.fun account.
-   The site only detects a wallet already in the browser (Phantom) — there
-   is no in-site wallet creation. The local keypair file
-   `~/.config/solana/id.json` (mode 600) must be imported into Phantom
-   (or the account signed in via the make.fun CLI with this keypair) by
-   the user/parent in a browser that can run Phantom. **Never paste the
-   keypair file, seed or private key into any website, chat or document.**
+1. **Wallet link**: done — the payout wallet is linked to @wodejbhen1
+   (via the make.fun CLI, `wallet add`, 2026-12-04).
 2. **Transcript bundle**: the submission needs the AI-agent session
    bundle (make.fun kit `bundle`) of the sessions that built this entry.
    This subagent session's log is held by the parent harness; the parent
